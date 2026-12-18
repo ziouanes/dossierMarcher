@@ -274,7 +274,7 @@
       <DependentUpon>WaitFormsplach.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
-    <None Include="credentials.json">
+    <None Include="credentials.json" Condition="Exists('credentials.json')">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="dossierMarcherDataSet.xsc">
@@ -355,6 +355,13 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="connectionStrings.example.config" />
+    <None Include="credentials.example.json" />
+    <None Include="connectionStrings.config" Condition="Exists('connectionStrings.config')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

@@ -4,6 +4,7 @@ using DevExpress.UserSkins;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Configuration;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
@@ -63,7 +64,7 @@ namespace DXApplication2
 
         public static bool testcn()
         {
-            using (SqlConnection connection = new SqlConnection(@"server =192.168.100.92;database = dossierMarcher ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;"))
+            using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["DXApplication2.Properties.Settings.dossierMarcherConnectionString"].ConnectionString))
             {
                 try
                 {
@@ -79,7 +80,7 @@ namespace DXApplication2
         }
 
 
-     public static SqlConnection sql_con = new SqlConnection(@"server =192.168.100.92;database = dossierMarcher ; user id = log1; password=P@ssword1965** ;MultipleActiveResultSets = True;");
+     public static SqlConnection sql_con = new SqlConnection(ConfigurationManager.ConnectionStrings["DXApplication2.Properties.Settings.dossierMarcherConnectionString"].ConnectionString);
 
         
     
