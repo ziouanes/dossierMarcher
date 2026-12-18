@@ -59,7 +59,7 @@ DXApplication1/, dossierMarcher/  # Initial template projects
 
 1. Open `dossierMarcher.sln` in Visual Studio.
 2. Restore the NuGet packages (Dapper, Google APIs).
-3. Set the SQL Server connection strings in `DXApplication2/Program.cs` (and the scheduler connection string in `DXApplication2/App.config`) to your own server and credentials.
+3. In `DXApplication2`, copy `DXApplication2/connectionStrings.example.config` to `DXApplication2/connectionStrings.config` and put your own SQL Server server, database and credentials in it. `connectionStrings.config` is ignored by git, so the password stays on your machine. The Google Calendar scheduler also needs your own OAuth client file: save it as `DXApplication2/credentials.json` (see `credentials.example.json`); it is ignored by git as well.
 4. Build and run the `DXApplication2` project.
 
 ## Usage
